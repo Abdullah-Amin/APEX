@@ -12,6 +12,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.graduate.gamingapp.ui.screens.auth.LoginScreen
 import com.graduate.gamingapp.ui.screens.auth.RegisterScreen
+import com.graduate.gamingapp.ui.screens.auth.ForgotPasswordScreen
+import com.graduate.gamingapp.ui.screens.auth.ResetPasswordScreen
 import com.graduate.gamingapp.ui.screens.home.HomeScreen
 import com.graduate.gamingapp.ui.screens.search.SearchScreen
 import com.graduate.gamingapp.ui.screens.cart.CartScreen
@@ -67,6 +69,36 @@ fun AppNavGraph(
                     },
                     onNavigateToRegister = {
                         navController.navigate(NavRoutes.REGISTER)
+                    },
+                    onNavigateToForgotPassword = {
+                        navController.navigate(NavRoutes.FORGOT_PASSWORD)
+                    }
+                )
+            }
+
+            composable(NavRoutes.FORGOT_PASSWORD) {
+                ForgotPasswordScreen(
+                    viewModel = hiltViewModel(),
+                    onBackClick = { navController.popBackStack() },
+                    onNavigateToReset = { email ->
+                        navController.navigate(NavRoutes.resetPassword(email))
+                    }
+                )
+            }
+
+            composable(
+                route = NavRoutes.RESET_PASSWORD,
+                arguments = listOf(navArgument("email") { type = NavType.StringType })
+            ) { backStackEntry ->
+                val email = backStackEntry.arguments?.getString("email") ?: ""
+                ResetPasswordScreen(
+                    email = email,
+                    viewModel = hiltViewModel(),
+                    onBackClick = { navController.popBackStack() },
+                    onResetSuccess = {
+                        navController.navigate(NavRoutes.LOGIN) {
+                            popUpTo(NavRoutes.LOGIN) { inclusive = true }
+                        }
                     }
                 )
             }

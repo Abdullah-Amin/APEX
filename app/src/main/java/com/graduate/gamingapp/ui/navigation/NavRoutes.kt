@@ -6,6 +6,8 @@ object NavRoutes {
     // Auth
     const val LOGIN = "login"
     const val REGISTER = "register"
+    const val FORGOT_PASSWORD = "forgot_password"
+    const val RESET_PASSWORD = "reset_password/{email}"
 
     // Customer bottom nav tabs
     const val HOME = "home"
@@ -39,4 +41,5 @@ object NavRoutes {
     fun writeReview(orderItemId: String, productName: String) =
         "write_review/$orderItemId/${Uri.encode(productName)}"
     fun adminEditProduct(productId: String) = "admin_edit_product/$productId"
+    fun resetPassword(email: String) = "reset_password/$email"
 }

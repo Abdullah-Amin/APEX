@@ -24,7 +24,7 @@ fun ProductCard(
 ) {
     Card(
         modifier = modifier
-            .padding(4.dp)
+            .padding(start = 4.dp)
             .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(containerColor = Color.White),

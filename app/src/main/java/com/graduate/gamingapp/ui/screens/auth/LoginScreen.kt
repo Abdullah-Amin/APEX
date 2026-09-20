@@ -32,7 +32,8 @@ private object LoginConstants {
 fun LoginScreen(
     viewModel: LoginViewModel,
     onLoginSuccess: (role: String) -> Unit,
-    onNavigateToRegister: () -> Unit
+    onNavigateToRegister: () -> Unit,
+    onNavigateToForgotPassword: () -> Unit
 ) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
@@ -140,6 +141,16 @@ fun LoginScreen(
                     modifier = Modifier.padding(top = 8.dp)
                 )
             }
+
+            Text(
+                text = "Forgot Password?",
+                color = LoginConstants.Primary,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 14.sp,
+                modifier = Modifier
+                    .padding(top = 16.dp)
+                    .clickable { onNavigateToForgotPassword() }
+            )
 
             Spacer(modifier = Modifier.height(32.dp))
 
